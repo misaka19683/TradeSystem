@@ -16,7 +16,7 @@ SYMBOL     = 'ETH-USDT-SWAP'
 TIMEFRAME  = '1h'
 LEV        = 5
 RISK       = 0.01
-PROXY      = 'http://localhost:7897'
+PROXY      = 'http://localhost:10808'
 SCAN_SEC   = 6          # 每十分钟扫一次
 # --------------------------
 
@@ -75,7 +75,7 @@ def signal(df):
     if last['c'] < last['lower'] and last['macd_hist'] < 0: return -1
     return 0
 
-# ========== 2. 入场管理模块（修正版） ==========
+# ========== 2. 入场管理模块 ==========
 def entry_management(info):
     if info['direction'] == 0:
         return {'status': 'no_entry'}
